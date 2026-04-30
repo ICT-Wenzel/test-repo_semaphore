@@ -1,0 +1,26 @@
+---
+- name: Test Playbook (macht nichts Echtes)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    test_message: "Hallo von Ansible"
+    test_number: 42
+
+  tasks:
+    - name: Debug-Nachricht ausgeben
+      ansible.builtin.debug:
+        msg: "{{ test_message }}"
+
+    - name: Variable anzeigen
+      ansible.builtin.debug:
+        var: test_number
+
+    - name: Pause für 2 Sekunden (simuliert Arbeit)
+      ansible.builtin.pause:
+        seconds: 2
+
+    - name: Erfolgsmeldung ausgeben
+      ansible.builtin.debug:
+        msg: "Playbook erfolgreich abgeschlossen!"
